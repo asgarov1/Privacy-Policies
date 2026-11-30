@@ -5,8 +5,8 @@
 **Developer:** Javid Asgarov
 
 Chess Principles is an educational iOS app with guided chess explanations and
-practice exercises. Lessons through Bishop pair are free; later lessons require
-an active Premium subscription.
+practice exercises. The Foundations, Double trouble and Bishop pair are free.
+Checkmates and the remaining lessons require an active Premium subscription.
 
 ## Information stored on your device
 
