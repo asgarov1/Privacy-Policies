@@ -1,6 +1,6 @@
 # Privacy Policy — Chess Principles
 
-**Effective date:** November 23, 2026
+**Effective date:** November 30, 2026
 
 **Developer:** Javid Asgarov
 
@@ -37,45 +37,27 @@ system share sheet sends the displayed log text to the destination you select;
 that destination's own privacy practices apply.
 
 The developer does not receive or sell your learning progress. Computer evaluation
-sends practice positions to third-party services as described below. The app has no advertising,
+sends practice positions to the developer’s Stockfish service as described below. The app has no advertising,
 analytics, tracking, or third-party SDKs. It does not request access to
 contacts, location, microphone, camera, or photos.
 
 ## Computer evaluation
 
-When a practice board is displayed or a move changes its position, the app sends
-that position in FEN notation to **lichess.org** over HTTPS to request a cached
-computer evaluation.
-If Lichess has no cached evaluation, fails, times out, or returns an unusable
-response, the app sends the position to **chess-api.com** over HTTPS as a backup.
-FEN describes the pieces, side to move, castling rights, en passant square, and
-move counters. Lichess requests put the FEN and variation count in the URL query;
-backup requests put the FEN and analysis settings in a JSON request body. They do not
-include your saved completion history, diagnostic logs, language preference,
-subscription status, name, email, or a persistent app-generated identifier.
+When a practice board is displayed or a move changes its position, the app can
+send the position to the developer-operated service at
+**stockfish.asgarovsoftware.com** over HTTPS for Stockfish analysis. The JSON
+request contains the position in FEN notation and analysis settings. The
+service receives your IP address and normal connection metadata. The request
+includes an authentication key shared by the app and does not include your
+saved progress, diagnostic logs, language preference, subscription status, name,
+email, or a persistent app-generated identifier.
 
-Each contacted service receives your IP address and normal connection metadata
-when handling requests. The services operate independently; their handling and
-retention of server-side data are outside the developer's control. See the
-[Lichess privacy policy](https://lichess.org/privacy) and
-[chess-api.com](https://chess-api.com/) for service information.
-
-The app uses an ephemeral network session without stored cookies, credentials or
-a disk response cache. Successful evaluations are cached only in memory, with a
-limit of 200 positions. The app does not send evaluations or positions to a
-developer-operated server. Evaluation is informational and never determines
-whether an exercise is passed. While an evaluation is loading, or if neither
-service provides a usable evaluation, the evaluation rail stays empty. There is
-no loading or unavailable indicator and no manual evaluation retry control. Each
-provider is attempted at most once per evaluation request; there are no automatic
-retries of the same provider. Changing positions or leaving the board cancels
-pending work without starting a backup request. Provider request starts, successful evaluations, cache
-hits and misses, cancellations, and network or response failures are recorded only
-in the session logs. A temporary request identifier connects related provider
-attempts within those logs; it is not sent to either service. Evaluation logs omit
-board positions, request URLs, and response payloads.
-Practice continues normally. Evaluation requires internet access; the lessons and
-authored moves work without it.
+Successful evaluations are cached only in memory, with a limit of 200 positions.
+The app uses an ephemeral network session without stored cookies, credential
+storage, or a disk response cache. Session diagnostics omit positions, request
+URLs, authentication keys, and response payloads. Changing positions or leaving
+the board cancels pending work. Evaluation requires internet access and is
+informational. Exercises can be completed without it.
 
 ## Subscriptions and Apple
 
@@ -139,7 +121,7 @@ Feedback emails you choose to send are handled as described above.
 ## Children
 
 No account, advertising or analytics is provided for any user, including children.
-Computer-evaluation requests use the same third-party services described above.
+Computer-evaluation requests use the same Stockfish service described above.
 
 ## Changes and contact
 
