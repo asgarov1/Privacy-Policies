@@ -30,7 +30,9 @@ progress and any active paid subscription.
 
 The app also keeps up to 300 diagnostic log entries in memory for the current app
 session. These include timestamps, the app version, lesson identifiers, practice
-moves and their outcomes, and progress events. Logs are not saved to disk, included
+moves and their outcomes, progress events, and computer evaluation diagnostics.
+Debug builds also print these logs to the developer console. In the distributed
+app, logs are not saved to disk, included
 in backups, or sent automatically. You can view or clear them under Settings →
 Logs. They are discarded when the app process ends. If you choose Share logs, the
 system share sheet sends the displayed log text to the destination you select;
@@ -54,8 +56,11 @@ email, or a persistent app-generated identifier.
 
 Successful evaluations are cached only in memory, with a limit of 200 positions.
 The app uses an ephemeral network session without stored cookies, credential
-storage, or a disk response cache. Session diagnostics omit positions, request
-URLs, authentication keys, and response payloads. Changing positions or leaving
+storage, or a disk response cache. Session diagnostics include the service URL,
+requested practice positions and analysis settings, request identifiers, elapsed
+time, HTTP status, response previews, and network or decoding errors. Diagnostic
+messages are limited to 4,096 characters and redact the configured authentication
+key. These logs stay on your device unless you choose to share them. Changing positions or leaving
 the board cancels pending work. Evaluation requires internet access and is
 informational. Exercises can be completed without it.
 
